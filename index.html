@@ -1,20 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Where</title>
+<title>Where</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 
-<header>
+<div class="phone">
 
     <h1>Where</h1>
 
@@ -24,49 +21,48 @@
         placeholder="What Do You Wanna Find?"
     >
 
-</header>
-
-<main>
-
     <div id="itemsGrid"></div>
 
-</main>
+    <div class="bottomButtons">
 
-<button
-    id="placesBtn"
-    class="floating-btn"
-    onclick="location.href='places.html'"
->
-    ♣
-</button>
+        <button
+            class="cornerButton"
+            onclick="location.href='add.html'"
+        >
+            +
+        </button>
 
-<button
-    id="addItemBtn"
-    class="floating-btn"
-    onclick="location.href='add.html'"
->
-    +
-</button>
+        <button
+            class="cornerButton"
+            onclick="location.href='places.html'"
+        >
+            ♣
+        </button>
+
+    </div>
+
+</div>
 
 <script src="script.js"></script>
 
 <script>
 
 const searchInput =
-    document.getElementById("searchInput");
+document.getElementById("searchInput");
 
 function refreshItems() {
 
     const query =
-        searchInput.value.trim();
+    searchInput.value.trim();
 
     const results =
-        searchItems(query);
+    searchItems(query);
 
     renderItemsGrid(
         "itemsGrid",
         results
     );
+
 }
 
 searchInput.addEventListener(
