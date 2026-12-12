@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Where</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header>
+
+    <h1>Where</h1>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="What Do You Wanna Find?"
+    >
+
+</header>
+
+<main>
+
+    <div id="itemsGrid"></div>
+
+</main>
+
+<button
+    id="placesBtn"
+    class="floating-btn"
+    onclick="location.href='places.html'"
+>
+    ♣
+</button>
+
+<button
+    id="addItemBtn"
+    class="floating-btn"
+    onclick="location.href='add.html'"
+>
+    +
+</button>
+
+<script src="script.js"></script>
+
+<script>
+
+const searchInput =
+    document.getElementById("searchInput");
+
+function refreshItems() {
+
+    const query =
+        searchInput.value.trim();
+
+    const results =
+        searchItems(query);
+
+    renderItemsGrid(
+        "itemsGrid",
+        results
+    );
+}
+
+searchInput.addEventListener(
+    "input",
+    refreshItems
+);
+
+refreshItems();
+
+</script>
+
+</body>
+</html>
